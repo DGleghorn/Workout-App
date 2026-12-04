@@ -1,16 +1,1 @@
-{
-  "name": "D.I.L.F. — Dalton’s Intelligent Lifting Framework",
-  "short_name": "D.I.L.F.",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#0c1824",
-  "theme_color": "#132b3b",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name": "The Dad App", "short_name": "Dad App", "start_url": "./", "display": "standalone", "background_color": "#0c1824", "theme_color": "#132b3b", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
