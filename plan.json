@@ -1,12 +1,1 @@
-{
-  "version": "1.2",
-  "notes": "Training plan is embedded in index.html. Retains v1.1 localStorage key for migration.",
-  "features": [
-    "Automatic training week with Monday start",
-    "Set-validated completion",
-    "Peloton logging",
-    "Previous best",
-    "Weight averages",
-    "JSON backups"
-  ]
-}
+{"version":"2.2.0","notes":"Training plan is embedded in training.js. Legacy keys retained for recovery; canonical records in a transactional IndexedDB database.","features":["Continuous eight-week cycles","Adaptive warm-ups","Cardio and strength choice","Peloton cadence and resistance","Dated archive and progress","Unified JSON backup and recovery snapshots","Offline app shell"]}

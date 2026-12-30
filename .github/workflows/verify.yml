@@ -1,0 +1,29 @@
+name: Verify Dad App
+on:
+  push:
+    branches: [main, dad-v2.2-rc]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Model and offline regression tests
+        run: node --test tests/model.test.cjs tests/sw.test.cjs
+      - name: Install pinned Playwright browser test dependency
+        run: npm install --no-save --no-package-lock playwright@1.62.1
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Test mobile browser flows against local static server
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/dad-app-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/browser.cjs
